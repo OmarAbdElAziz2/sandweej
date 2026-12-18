@@ -1,7 +1,7 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
 const { connect } = require('./db');
-const SEED = require('../public/js/seed-data');
+const SEED = require('../js/seed-data');
 const User = require('./models/User');
 const Category = require('./models/Category');
 const Product = require('./models/Product');

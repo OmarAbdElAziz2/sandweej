@@ -19,7 +19,7 @@ Admin dashboard: `/admin.html` (linked from the footer as "لوحة المشرف
 
 The demo link is a **static GitHub Pages deploy**. There is no server behind it.
 Every product, category, price, rating, branch, review and promo comes from
-`public/js/seed-data.js`, read through the small data layer in `public/js/store.js`.
+`js/seed-data.js`, read through the small data layer in `js/store.js`.
 Cart, checkout, customer accounts, admin edits and messages persist in the browser's
 `localStorage`, so a visitor can order, log in and see the order in the admin page.
 
@@ -29,7 +29,7 @@ everything moves to the API without touching the UI.
 
 ### Switching the data layer to the live API
 
-`public/index.html` (and `public/admin.html`) set one constant:
+`index.html` (and `admin.html`) set one constant:
 
 ```html
 <script>window.API_BASE = '';</script>
@@ -92,7 +92,7 @@ Environment: `MONGODB_URI`, `DB_NAME`, `JWT_SECRET`, `PORT`, `MOUNT_PATH`.
 Static demo (no server):
 
 ```bash
-cd public && python3 -m http.server 8080     # http://localhost:8080
+python3 -m http.server 8080                  # http://localhost:8080
 ```
 
 Full stack (MongoDB on localhost):
@@ -104,8 +104,8 @@ npm run seed                  # 16 products, 4 categories, 3 branches, 4 reviews
 npm start                     # http://localhost:4000  (site + /api/sandweej)
 ```
 
-Then set `window.API_BASE = 'http://localhost:4000'` in `public/index.html` and
-`public/admin.html` to run the UI against the database.
+Then set `window.API_BASE = 'http://localhost:4000'` in `index.html` and
+`admin.html` to run the UI against the database.
 
 End-to-end check (headless Chrome: renders, buys, logs in, admin sees the order):
 
@@ -127,9 +127,8 @@ node tools/e2e.js
 ## Structure
 
 ```
-public/            the site (static, no build step)
-  index.html       storefront
-  admin.html       dashboard (login required)
+index.html         the storefront (static, no build step)
+admin.html         the dashboard (login required)
   js/seed-data.js  canonical dataset (also loaded by server/seed.js)
   js/store.js      data layer: API_BASE or seeded data + localStorage
   js/site.js       storefront behaviour (cart, checkout, auth)

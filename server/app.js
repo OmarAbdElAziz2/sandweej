@@ -9,7 +9,7 @@ function createApp() {
   app.use(cors());
   app.use(express.json({ limit: '200kb' }));
 
-  const publicDir = path.join(__dirname, '..', 'public');
+  const publicDir = path.join(__dirname, '..');
   app.use(express.static(publicDir, { extensions: ['html'], maxAge: '1h' }));
 
   const { attachUser: attach } = require('./middleware/auth');

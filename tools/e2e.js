@@ -6,11 +6,13 @@ const fs = require('fs');
 const puppeteer = require('puppeteer-core');
 
 const REPO = path.join(__dirname, '..');
-const PUBLIC = path.join(REPO, 'public');
+const PUBLIC = REPO;
 const OUT = path.join(REPO, 'tools', 'shots');
 const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
 
-const fileUrl = (p) => `file://${path.join(PUBLIC, p)}`;
+// pass a deployed URL as argv[2] to run the same checks against the live site
+const BASE = process.argv[2] || null;
+const pageUrl = (p) => (BASE ? `${BASE.replace(/\/$/, '')}/${p}` : `file://${path.join(PUBLIC, p)}`);
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
@@ -22,11 +24,13 @@ const fileUrl = (p) => `file://${path.join(PUBLIC, p)}`;
       '--disable-gpu',
       '--allow-file-access-from-files',
       '--hide-scrollbars',
-      '--font-render-hinting=none'
+      '--font-render-hinting=none',
+      '--proxy-bypass-list=<-loopback>'
     ]
   });
 
   const log = (...a) => console.log(...a);
+  console.log('target:', BASE || 'file:// local build');
   const errors = [];
 
   const page = await browser.newPage();
@@ -37,7 +41,7 @@ const fileUrl = (p) => `file://${path.join(PUBLIC, p)}`;
 
   // ---------- desktop ----------
   await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
-  await page.goto(fileUrl('index.html'), { waitUntil: 'load' });
+  await page.goto(pageUrl('index.html'), { waitUntil: 'load' });
   await page.waitForSelector('.card', { timeout: 10000 });
   await page.evaluate(async () => {
     await new Promise((resolve) => {
@@ -111,7 +115,7 @@ const fileUrl = (p) => `file://${path.join(PUBLIC, p)}`;
   const mobile = await browser.newPage();
   mobile.on('pageerror', (err) => errors.push(`mobile pageerror: ${err.message}`));
   await mobile.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true });
-  await mobile.goto(fileUrl('index.html'), { waitUntil: 'load' });
+  await mobile.goto(pageUrl('index.html'), { waitUntil: 'load' });
   await mobile.waitForSelector('.card');
   await mobile.evaluate(async () => {
     await new Promise((resolve) => {
@@ -136,7 +140,7 @@ const fileUrl = (p) => `file://${path.join(PUBLIC, p)}`;
     if (msg.type() === 'error') errors.push(`admin console: ${msg.text()}`);
   });
   await admin.setViewport({ width: 1280, height: 1000 });
-  await admin.goto(fileUrl('admin.html'), { waitUntil: 'load' });
+  await admin.goto(pageUrl('admin.html'), { waitUntil: 'load' });
   await admin.waitForSelector('#loginView:not([hidden])');
   await admin.screenshot({ path: path.join(OUT, 'admin-login.png') });
 

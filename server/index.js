@@ -11,7 +11,7 @@ const app = express();
 app.use(MOUNT, router);
 
 // serve the static site too, so local runs match the deployed build
-app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
+app.use(express.static(path.join(__dirname, '..'), { extensions: ['html'] }));
 
 let server = null;
 

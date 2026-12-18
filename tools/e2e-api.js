@@ -7,7 +7,7 @@ const path = require('path');
 const puppeteer = require('puppeteer-core');
 
 const BASE = process.argv[2] || 'http://127.0.0.1:4100';
-const PUBLIC = path.join(__dirname, '..', 'public');
+const PUBLIC = path.join(__dirname, '..');
 
 (async () => {
   const browser = await puppeteer.launch({
@@ -15,7 +15,7 @@ const PUBLIC = path.join(__dirname, '..', 'public');
     headless: 'new',
     args: ['--no-sandbox', '--disable-gpu', '--allow-file-access-from-files']
   });
-  const html = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8');
   const testFile = path.join(PUBLIC, 'index.api-test.html');
   fs.writeFileSync(testFile, html.replace("window.API_BASE = '';", "window.API_BASE = '" + BASE + "';"));
 
