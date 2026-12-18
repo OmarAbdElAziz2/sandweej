@@ -1,0 +1,20 @@
+const path=require('path');const puppeteer=require('puppeteer-core');
+const ROOT=path.join(__dirname,'..');
+(async()=>{
+ const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-gpu','--allow-file-access-from-files','--hide-scrollbars']});
+ const p=await b.newPage(); await p.setViewport({width:1360,height:1000});
+ await p.goto('file://'+path.join(ROOT,'admin.html'),{waitUntil:'load'});
+ await p.waitForSelector('#loginView:not([hidden])');
+ await p.type('#loginForm input[name="email"]','admin@sandweej.com');
+ await p.type('#loginForm input[name="password"]','Admin@2026');
+ await p.click('#loginForm button[type="submit"]');
+ await p.waitForSelector('#dashView:not([hidden])');
+ await new Promise(r=>setTimeout(r,700));
+ await p.screenshot({path:path.join(ROOT,'tools','shots','admin-orders-final.png')});
+ await p.evaluate(()=>document.querySelector('[data-tab="products"]').click());
+ await new Promise(r=>setTimeout(r,500));
+ await p.screenshot({path:path.join(ROOT,'tools','shots','admin-menu-final.png')});
+ const ov=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
+ console.log('admin overflow px:',ov);
+ await b.close();
+})();
