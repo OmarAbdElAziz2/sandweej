@@ -89,7 +89,7 @@
         (p) => `
       <article class="card">
         <div class="card-img">
-          <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" />
+          <img src="${esc(p.image)}" alt="${esc(p.name)}" />
           ${p.badge ? `<span class="card-badge">${esc(p.badge)}</span>` : ''}
         </div>
         <div class="card-body">
