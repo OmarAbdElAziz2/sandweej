@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SANDWEEJ — سندويتش و نص | سندويتشات طازجة في الكويت</title>
+  <meta name="description" content="SANDWEEJ: سندويتشات طازجة، بطاطا مقرمشة ومشروبات باردة. كل سندويتش يجي مع نص بطاطا مجاناً. اطلب أونلاين وتوصلك خلال ٢٥ دقيقة." />
+  <meta name="theme-color" content="#F4B31C" />
+  <link rel="icon" href="img/mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="#top" aria-label="SANDWEEJ">
+        <span class="logo-mark">SANDWEEJ</span>
+        <span class="logo-sub">سندويتش و نص</span>
+      </a>
+
+      <nav class="nav" aria-label="القائمة الرئيسية">
+        <a href="#menu">المنيو</a>
+        <a href="#offer">العروض</a>
+        <a href="#branches">الفروع</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-red btn-sm order-link" href="#menu">اطلب الآن</a>
+        <button class="icon-btn cart-btn" id="cartBtn" type="button" aria-label="فتح السلة">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.3a2 2 0 0 0 2-1.5L20 7H6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="20" r="1.6" fill="currentColor"/>
+            <circle cx="17" cy="20" r="1.6" fill="currentColor"/>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn user-btn" id="userBtn" type="button" aria-label="حسابي">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M4.5 20c.9-3.6 3.9-5.6 7.5-5.6s6.6 2 7.5 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">طازج كل يوم · من الفرن للسندويتش</p>
+          <h1>جوعك يبي<br /><span class="accent">سندويتش و نص!</span></h1>
+          <p class="lede">
+            خبز طازج، حشوة سخية، وصوص البيت اللي ما تحصل مثله. كل سندويتش يجي مع نص بطاطا مجاناً،
+            ويوصلك لباب البيت خلال ٢٥ دقيقة.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-dark" href="#menu">شوف المنيو</a>
+            <a class="btn btn-ghost" href="#branches">أقرب فرع</a>
+          </div>
+          <ul class="hero-facts">
+            <li><b id="factProducts">—</b><span>صنف على المنيو</span></li>
+            <li><b id="factRating">—</b><span>تقييم الزباين</span></li>
+            <li><b id="factBranches">—</b><span>فروع بالكويت</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <i class="tick" style="--a:0deg"></i>
+          <i class="tick" style="--a:45deg"></i>
+          <i class="tick" style="--a:90deg"></i>
+          <i class="tick" style="--a:135deg"></i>
+          <i class="tick" style="--a:180deg"></i>
+          <i class="tick" style="--a:225deg"></i>
+          <i class="tick" style="--a:270deg"></i>
+          <i class="tick" style="--a:315deg"></i>
+
+          <div class="disc"><img src="img/hero.jpg" alt="سندويتش ستيك بالجبن" /></div>
+          <span class="pill-fresh">TASTY · FRESH</span>
+          <div class="burst">
+            <span>خصم</span>
+            <b>15%</b>
+            <em>1.500 د.ك</em>
+          </div>
+          <div class="fries-dot"><img src="img/fries.jpg" alt="بطاطا مقرمشة" /></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee"></div>
+    </div>
+
+    <section class="menu" id="menu">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2>اختار سندويتشك</h2>
+          <p>كل سندويتش يجي مع نص بطاطا مجاناً — اختار اللي يناسب جوعك</p>
+        </header>
+        <div class="chips" id="chips" role="tablist" aria-label="أقسام المنيو"></div>
+        <div class="grid" id="productGrid"></div>
+        <p class="grid-empty" id="gridEmpty" hidden>ما في أصناف في هذا القسم حالياً.</p>
+      </div>
+    </section>
+
+    <section class="offer" id="offer">
+      <div class="wrap">
+        <div class="offer-card">
+          <div class="offer-copy">
+            <p class="offer-label" id="promoLabel">عرض الصفقة</p>
+            <h2 id="promoTitle">٣ سندويتش</h2>
+            <p class="offer-sub" id="promoSub">+ بطاطا + مشروب</p>
+            <button class="btn btn-yellow" id="offerCta" type="button">اطلب العرض</button>
+            <p class="offer-note" id="promoNote"></p>
+          </div>
+          <div class="offer-art">
+            <div class="offer-disc"><img src="img/offer.jpg" alt="عرض الصفقة: سندويتشات وبطاطا" /></div>
+            <div class="burst burst-offer">
+              <b id="promoBadge">5.900</b>
+              <span>د.ك</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sides" id="sides">
+      <div class="wrap">
+        <header class="sec-head sec-head-start">
+          <h2>كمّل على كذا؟</h2>
+          <p>سلطات، شوربة ومقبلات تكمّل السندويتش</p>
+        </header>
+        <div class="round-row" id="sidesRow"></div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="wrap">
+        <div class="rev-grid" id="reviewsRow"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="branches">
+    <div class="wrap footer-inner">
+      <div class="footer-top">
+        <h2>جوعان؟ لا تنتظر.</h2>
+        <button class="btn btn-red btn-lg" id="footerOrder" type="button">اطلب لبيتك</button>
+      </div>
+
+      <div class="foot-grid">
+        <div class="foot-col" id="contact">
+          <h3>تواصل</h3>
+          <ul class="foot-links">
+            <li><a id="footInstagram" href="#" rel="noopener">انستقرام</a></li>
+            <li><a id="footWhatsapp" href="#">واتساب</a></li>
+            <li><a id="footEmail" href="mailto:hello@sandweej.com">البريد</a></li>
+            <li><button class="link-btn" id="messageBtn" type="button">أرسل لنا رسالة</button></li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h3>ساعات العمل</h3>
+          <ul id="footHours"></ul>
+        </div>
+
+        <div class="foot-col">
+          <h3>الفروع</h3>
+          <ul id="footBranches"></ul>
+        </div>
+
+        <div class="foot-brand">
+          <span class="logo-mark">SANDWEEJ</span>
+          <p>سندويتشات طازجة تُحضّر على الطلب في ثلاثة فروع بالكويت. كل سندويتش يجي مع نص بطاطا مجاناً.</p>
+          <a class="foot-phone ltr" id="footPhone" href="tel:+96522004477">+965 2200 4477</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 SANDWEEJ — جميع الحقوق محفوظة.</p>
+        <a href="admin.html">لوحة المشرف</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- cart drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="السلة">
+    <header class="drawer-head">
+      <h3>سلة الطلب</h3>
+      <button class="icon-btn" id="cartClose" type="button" aria-label="إغلاق">✕</button>
+    </header>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot" id="cartFoot">
+      <div class="cart-line"><span>المجموع</span><b id="cartSubtotal">0.000 د.ك</b></div>
+      <div class="cart-line"><span>التوصيل</span><b id="cartDelivery">0.500 د.ك</b></div>
+      <div class="cart-line cart-total"><span>الإجمالي</span><b id="cartTotal">0.000 د.ك</b></div>
+      <button class="btn btn-dark btn-block" id="checkoutBtn" type="button">إتمام الطلب</button>
+      <p class="cart-hint">التوصيل مجاني للطلبات فوق 10.000 د.ك</p>
+    </div>
+  </aside>
+
+  <!-- checkout modal -->
+  <div class="modal" id="checkoutModal" hidden>
+    <div class="modal-card">
+      <header class="modal-head">
+        <h3>بيانات التوصيل</h3>
+        <button class="icon-btn modal-close" type="button" data-close="checkoutModal" aria-label="إغلاق">✕</button>
+      </header>
+      <form id="checkoutForm" class="form">
+        <div class="form-row">
+          <label>الاسم<input name="name" required autocomplete="name" placeholder="اسمك الكريم" /></label>
+          <label>الجوال<input name="phone" required inputmode="tel" placeholder="مثال: 90012233" /></label>
+        </div>
+        <div class="form-row">
+          <label>المنطقة
+            <select name="area" id="areaSelect" required></select>
+          </label>
+          <label>طريقة الدفع
+            <select name="paymentMethod">
+              <option value="cash">كاش عند التوصيل</option>
+              <option value="card">بطاقة عند التوصيل</option>
+            </select>
+          </label>
+        </div>
+        <label>العنوان بالتفصيل
+          <textarea name="address" rows="2" required placeholder="الشارع، البناية، الدور، الشقة"></textarea>
+        </label>
+        <label>ملاحظات (اختياري)
+          <input name="notes" placeholder="بدون بصل، صوص زيادة..." />
+        </label>
+        <div class="form-summary">
+          <span>الإجمالي</span>
+          <b id="checkoutTotal">0.000 د.ك</b>
+        </div>
+        <p class="form-error" id="checkoutError" hidden></p>
+        <button class="btn btn-dark btn-block" type="submit">تأكيد الطلب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- success modal -->
+  <div class="modal" id="doneModal" hidden>
+    <div class="modal-card modal-done">
+      <div class="done-mark">✓</div>
+      <h3>وصل طلبك للمطبخ!</h3>
+      <p>رقم الطلب <b id="doneNumber">—</b></p>
+      <p class="done-note">بيوصلك خلال ٢٥ دقيقة. تقدر تتابع الطلب من حسابك.</p>
+      <button class="btn btn-dark btn-block" type="button" data-close="doneModal">تمام</button>
+    </div>
+  </div>
+
+  <!-- auth modal -->
+  <div class="modal" id="authModal" hidden>
+    <div class="modal-card">
+      <header class="modal-head">
+        <h3 id="authTitle">تسجيل الدخول</h3>
+        <button class="icon-btn modal-close" type="button" data-close="authModal" aria-label="إغلاق">✕</button>
+      </header>
+      <div id="authSignedIn" hidden>
+        <p class="auth-hello">أهلاً <b id="authName">—</b></p>
+        <button class="btn btn-ghost btn-block" id="myOrdersBtn" type="button">طلباتي</button>
+        <button class="btn btn-dark btn-block" id="logoutBtn" type="button">تسجيل الخروج</button>
+        <div class="my-orders" id="myOrders"></div>
+      </div>
+      <form id="authForm" class="form">
+        <label class="reg-only" hidden>الاسم<input name="name" autocomplete="name" /></label>
+        <label class="reg-only" hidden>الجوال<input name="phone" inputmode="tel" /></label>
+        <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email" /></label>
+        <label>كلمة المرور<input name="password" type="password" required autocomplete="current-password" /></label>
+        <p class="form-error" id="authError" hidden></p>
+        <button class="btn btn-dark btn-block" type="submit" id="authSubmit">دخول</button>
+        <p class="auth-switch">
+          <span id="authSwitchText">ما عندك حساب؟</span>
+          <button class="link-btn" type="button" id="authSwitch">سجّل الآن</button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- message modal -->
+  <div class="modal" id="messageModal" hidden>
+    <div class="modal-card">
+      <header class="modal-head">
+        <h3>أرسل لنا رسالة</h3>
+        <button class="icon-btn modal-close" type="button" data-close="messageModal" aria-label="إغلاق">✕</button>
+      </header>
+      <form id="messageForm" class="form">
+        <label>الاسم<input name="name" required /></label>
+        <label>الجوال<input name="phone" required inputmode="tel" /></label>
+        <label>رسالتك<textarea name="body" rows="3" required placeholder="استفسار، ملاحظة، أو طلب عرض للشركات"></textarea></label>
+        <p class="form-error" id="messageError" hidden></p>
+        <button class="btn btn-dark btn-block" type="submit">إرسال</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script>
+    // Point this at the live API to serve real data; empty = seeded demo data.
+    window.API_BASE = '';
+  </script>
+  <script src="js/seed-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
