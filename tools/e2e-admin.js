@@ -90,8 +90,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.waitForSelector('.card');
   const phone = await page.$eval('#footPhone', (n) => n.textContent.trim());
   log('settings on site:', phone === '+965 2222 9090' ? 'ok' : 'FAIL', '|', phone);
-  const credit = await page.$eval('.foot-credit', (n) => `${n.textContent.replace(/\s+/g, ' ').trim()} | ${n.querySelector('a').href}`);
-  log('footer credit:', credit);
+  /* The credit is plain text on purpose: given name only, no link, no surname. */
+  const credit = await page.$eval('.foot-credit', (n) => n.textContent.replace(/\s+/g, ' ').trim());
+  const creditHasLink = await page.$eval('.foot-credit', (n) => !!n.querySelector('a'));
+  log('footer credit:', credit === 'تصميم وتطوير: عمر' && !creditHasLink ? 'ok' : 'FAIL', '|', credit, '| link:', creditHasLink);
 
   /* ---- delete with confirmation ---- */
   await page.goto(url('admin.html'), { waitUntil: 'load' });
