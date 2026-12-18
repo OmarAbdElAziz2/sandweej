@@ -51,6 +51,7 @@ router.use(attachUser);
 router.use('/', require('./routes/public'));
 router.use('/auth', require('./routes/auth'));
 router.use('/orders', require('./routes/orders'));
+router.use('/admin', requireAdmin, require('./routes/content'));
 router.use('/admin', requireAdmin, require('./routes/admin'));
 
 router.use((req, res) => res.status(404).json({ error: 'مسار غير موجود' }));

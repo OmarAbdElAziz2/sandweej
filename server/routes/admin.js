@@ -61,61 +61,6 @@ router.patch('/orders/:id', async (req, res, next) => {
   }
 });
 
-router.get('/products', async (req, res, next) => {
-  try {
-    const products = await Product.find()
-      .populate('category', 'name slug')
-      .sort({ order: 1 })
-      .lean();
-    res.json(products);
-  } catch (err) {
-    next(err);
-  }
-});
-
-router.patch('/products/:id', async (req, res, next) => {
-  try {
-    const patch = {};
-    if (typeof req.body.available === 'boolean') patch.available = req.body.available;
-    if (req.body.price !== undefined) {
-      const price = Number(req.body.price);
-      if (!Number.isFinite(price) || price < 0) return res.status(400).json({ error: 'سعر غير صحيح' });
-      patch.price = Number(price.toFixed(3));
-    }
-    const query = mongoose.Types.ObjectId.isValid(req.params.id)
-      ? { _id: req.params.id }
-      : { slug: req.params.id };
-    const product = await Product.findOneAndUpdate(query, patch, { new: true }).lean();
-    if (!product) return res.status(404).json({ error: 'الصنف غير موجود' });
-    res.json(product);
-  } catch (err) {
-    next(err);
-  }
-});
-
-router.get('/reviews', async (req, res, next) => {
-  try {
-    const reviews = await Review.find().sort({ createdAt: -1 }).lean();
-    res.json(reviews);
-  } catch (err) {
-    next(err);
-  }
-});
-
-router.patch('/reviews/:id', async (req, res, next) => {
-  try {
-    const review = await Review.findByIdAndUpdate(
-      req.params.id,
-      { approved: Boolean(req.body.approved) },
-      { new: true }
-    ).lean();
-    if (!review) return res.status(404).json({ error: 'التقييم غير موجود' });
-    res.json(review);
-  } catch (err) {
-    next(err);
-  }
-});
-
 router.get('/messages', async (req, res, next) => {
   try {
     const messages = await Message.find().sort({ createdAt: -1 }).limit(100).lean();

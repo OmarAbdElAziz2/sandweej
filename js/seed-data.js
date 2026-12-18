@@ -17,12 +17,12 @@ const SANDWEEJ_SEED = {
     email: 'hello@sandweej.com',
     instagram: '@sandweej.kw',
     instagramUrl: 'https://instagram.com/sandweej.kw',
-    openHours: 'يومياً ١١:٠٠ ص - ١:٠٠ ص',
+    openHours: 'يومياً من 11:00 ص إلى 1:00 ص',
     deliveryMinutes: 25,
-    marquee: ['SANDWEEJ', 'سندويتش و نص', 'YUMMY!', 'طازج كل يوم', 'SANDWEEJ', 'توصيل ٢٥ دقيقة'],
+    marquee: ['SANDWEEJ', 'سندويتش و نص', 'YUMMY!', 'طازج كل يوم', 'SANDWEEJ', 'توصيل 25 دقيقة'],
     promo: {
-      label: 'عرض الصفقة',
-      title: '٣ سندويتش',
+      label: 'عرض اليوم',
+      title: '3 سندويتش',
       subtitle: '+ بطاطا + مشروب',
       badge: '5.900',
       cta: 'اطلب العرض',
@@ -272,7 +272,7 @@ const SANDWEEJ_SEED = {
       area: 'السالمية',
       address: 'شارع سالم المبارك، مقابل مجمع السلام',
       phone: '+965 2200 4477',
-      hours: 'يومياً ١١:٠٠ ص - ١:٠٠ ص',
+      hours: 'يومياً من 11:00 ص إلى 1:00 ص',
       deliveryMinutes: 25,
       mapsUrl: 'https://maps.google.com/?q=Salmiya+Kuwait'
     },
@@ -280,9 +280,9 @@ const SANDWEEJ_SEED = {
       id: 'jabriya',
       name: 'فرع الجابرية',
       area: 'الجابرية',
-      address: 'قطعة ٨، شارع ٢، بجانب جمعية الجابرية',
+      address: 'قطعة 8، شارع 2، بجانب جمعية الجابرية',
       phone: '+965 2200 4488',
-      hours: 'يومياً ١١:٠٠ ص - ١٢:٣٠ ص',
+      hours: 'يومياً من 11:00 ص إلى 12:30 ص',
       deliveryMinutes: 30,
       mapsUrl: 'https://maps.google.com/?q=Jabriya+Kuwait'
     },
@@ -292,7 +292,7 @@ const SANDWEEJ_SEED = {
       area: 'حولي',
       address: 'شارع ابن خلدون، مقابل مجمع الحمرا',
       phone: '+965 2200 4499',
-      hours: 'يومياً ١٢:٠٠ م - ٢:٠٠ ص',
+      hours: 'يومياً من 12:00 م إلى 2:00 ص',
       deliveryMinutes: 20,
       mapsUrl: 'https://maps.google.com/?q=Hawally+Kuwait'
     }
@@ -369,7 +369,7 @@ const SANDWEEJ_SEED = {
         name: 'عمر العبدالعزيز',
         phone: '+965 9001 2233',
         area: 'السالمية',
-        address: 'شارع سالم المبارك، بناية ١٢، الدور ٣',
+        address: 'شارع سالم المبارك، بناية 12، الدور 3',
         notes: 'بدون بصل'
       },
       items: [
@@ -391,7 +391,7 @@ const SANDWEEJ_SEED = {
         name: 'شهد الأنصاري',
         phone: '+965 9887 6543',
         area: 'الجابرية',
-        address: 'قطعة ٨، شارع ٢، بناية ٤',
+        address: 'قطعة 8، شارع 2، بناية 4',
         notes: ''
       },
       items: [
@@ -413,7 +413,7 @@ const SANDWEEJ_SEED = {
       name: 'فهد المطيري',
       phone: '+965 9555 1234',
       subject: 'طلب عرض للشركات',
-      body: 'السلام عليكم، نحتاج عرض أسعار لـ ٤٠ وجبة أسبوعياً لمكتبنا في السالمية.',
+      body: 'السلام عليكم، نحتاج عرض أسعار لـ 40 وجبة أسبوعياً لمكتبنا في السالمية.',
       read: false,
       createdAt: '2026-12-18T09:30:00.000Z'
     }

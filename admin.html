@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>لوحة المشرف — SANDWEEJ</title>
+  <title>لوحة التحكم — SANDWEEJ</title>
   <meta name="robots" content="noindex" />
   <link rel="icon" href="img/mark.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="fonts/fonts.css" />
@@ -14,7 +14,7 @@
     <div class="abar-inner">
       <a class="abar-brand" href="index.html">
         <span class="mark">SANDWEEJ</span>
-        <span class="tag">لوحة المشرف</span>
+        <span class="tag">لوحة التحكم</span>
       </a>
       <div class="abar-actions">
         <a class="ghost" href="index.html">الموقع</a>
@@ -24,10 +24,9 @@
   </header>
 
   <main class="shell">
-    <!-- login -->
     <section id="loginView" class="login-card" hidden>
-      <h1>دخول المشرف</h1>
-      <p class="login-sub">هذه الصفحة تعرض الطلبات والرسائل المسجلة على الموقع.</p>
+      <h1>دخول الإدارة</h1>
+      <p class="login-sub">الدخول مخصص لفريق سندويج. من هنا تُدار الطلبات والمنيو والفروع والتقييمات.</p>
       <form id="loginForm" class="form">
         <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="username" /></label>
         <label>كلمة المرور<input name="password" type="password" required autocomplete="current-password" /></label>
@@ -36,15 +35,17 @@
       </form>
     </section>
 
-    <!-- dashboard -->
     <section id="dashView" hidden>
       <div class="stats" id="stats"></div>
 
       <nav class="tabs" id="tabs">
         <button class="tab" data-tab="orders" aria-selected="true" type="button">الطلبات</button>
         <button class="tab" data-tab="products" type="button">المنيو</button>
+        <button class="tab" data-tab="categories" type="button">الأقسام</button>
+        <button class="tab" data-tab="branches" type="button">الفروع</button>
         <button class="tab" data-tab="reviews" type="button">التقييمات</button>
         <button class="tab" data-tab="messages" type="button">الرسائل</button>
+        <button class="tab" data-tab="settings" type="button">إعدادات الموقع</button>
       </nav>
 
       <section class="panel" id="panel-orders">
@@ -63,12 +64,34 @@
       </section>
 
       <section class="panel" id="panel-products" hidden>
-        <div class="panel-head"><h2>المنيو والأسعار</h2><p class="hint">عدّل السعر أو أوقف الصنف، والتغيير يظهر فوراً على الموقع.</p></div>
+        <div class="panel-head">
+          <h2>المنيو</h2>
+          <button class="btn btn-sm" type="button" data-new="products">صنف جديد +</button>
+        </div>
         <div class="table-wrap"><table class="table" id="productsTable"></table></div>
       </section>
 
+      <section class="panel" id="panel-categories" hidden>
+        <div class="panel-head">
+          <h2>أقسام المنيو</h2>
+          <button class="btn btn-sm" type="button" data-new="categories">قسم جديد +</button>
+        </div>
+        <div class="table-wrap"><table class="table" id="categoriesTable"></table></div>
+      </section>
+
+      <section class="panel" id="panel-branches" hidden>
+        <div class="panel-head">
+          <h2>الفروع</h2>
+          <button class="btn btn-sm" type="button" data-new="branches">فرع جديد +</button>
+        </div>
+        <div class="table-wrap"><table class="table" id="branchesTable"></table></div>
+      </section>
+
       <section class="panel" id="panel-reviews" hidden>
-        <div class="panel-head"><h2>التقييمات</h2><p class="hint">التقييم غير الموافق عليه ما يظهر على الموقع.</p></div>
+        <div class="panel-head">
+          <h2>التقييمات</h2>
+          <button class="btn btn-sm" type="button" data-new="reviews">تقييم جديد +</button>
+        </div>
         <div class="table-wrap"><table class="table" id="reviewsTable"></table></div>
       </section>
 
@@ -76,8 +99,51 @@
         <div class="panel-head"><h2>الرسائل</h2></div>
         <div class="table-wrap"><table class="table" id="messagesTable"></table></div>
       </section>
+
+      <section class="panel" id="panel-settings" hidden>
+        <div class="panel-head"><h2>إعدادات الموقع</h2><p class="hint">تظهر هذه القيم في الهيدر والفوتر وعرض الصفقة.</p></div>
+        <form id="settingsForm" class="form form-grid">
+          <label>اسم العلامة<input name="brand" required /></label>
+          <label>السطر تحت الاسم<input name="brandSub" /></label>
+          <label>الجوال<input name="phone" required inputmode="tel" /></label>
+          <label>واتساب<input name="whatsapp" inputmode="tel" /></label>
+          <label>البريد<input name="email" type="email" /></label>
+          <label>انستقرام<input name="instagram" /></label>
+          <label>ساعات العمل<input name="openHours" /></label>
+          <label>سعر التوصيل<input name="deliveryFee" type="number" step="0.025" min="0" required /></label>
+          <label>توصيل مجاني فوق<input name="freeDeliveryOver" type="number" step="0.5" min="0" required /></label>
+          <label>عنوان العرض<input name="promoTitle" required /></label>
+          <label>تفاصيل العرض<input name="promoSubtitle" /></label>
+          <label>سعر العرض<input name="promoBadge" /></label>
+          <p class="form-msg" id="settingsMsg" hidden></p>
+          <div class="form-actions"><button class="btn" type="submit">حفظ الإعدادات</button></div>
+        </form>
+      </section>
     </section>
   </main>
+
+  <!-- editor -->
+  <div class="modal" id="editorModal" hidden>
+    <div class="modal-card">
+      <header class="modal-head">
+        <h3 id="editorTitle">إضافة</h3>
+        <button class="icon-btn" type="button" data-close="editorModal" aria-label="إغلاق">✕</button>
+      </header>
+      <form id="editorForm" class="form form-grid"></form>
+    </div>
+  </div>
+
+  <!-- delete confirm -->
+  <div class="modal" id="confirmModal" hidden>
+    <div class="modal-card modal-narrow">
+      <h3>تأكيد الحذف</h3>
+      <p class="confirm-text" id="confirmText">هل تريد الحذف؟</p>
+      <div class="confirm-actions">
+        <button class="btn btn-quiet" type="button" data-close="confirmModal">إلغاء</button>
+        <button class="btn btn-danger" type="button" id="confirmDelete">حذف نهائي</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" hidden></div>
 
